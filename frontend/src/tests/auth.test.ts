@@ -229,7 +229,7 @@ describe('Authentication Frontend Suite', () => {
     })
 
     it('includes Forgot Password link and reset instructions modal', () => {
-      assert.ok(loginContent.includes('Forgot password?'), 'Must have forgot password button')
+      assert.ok(loginContent.includes('Forgot Password?'), 'Must have forgot password button')
       assert.ok(loginContent.includes('showForgotModal'), 'Must support forgot password modal')
       assert.ok(loginContent.includes('Reset Your Password'), 'Modal must have clear heading')
     })
@@ -239,11 +239,13 @@ describe('Authentication Frontend Suite', () => {
       assert.ok(loginContent.includes('Create Account'), 'Must have Create Account link')
     })
 
-    it('applies curated teal and white aesthetic palette', () => {
-      assert.ok(loginContent.includes('#0D9488'), 'Must use primary teal (#0D9488)')
-      assert.ok(loginContent.includes('#0F766E'), 'Must use deep teal accent (#0F766E)')
-      assert.ok(loginContent.includes('#CCFBF1'), 'Must use soft teal border (#CCFBF1)')
-      assert.ok(loginContent.includes('#10213D'), 'Must use navy text (#10213D)')
+    it('applies industrial motor palette with royal blue, yellow accent, and motor hero background', () => {
+      assert.ok(loginContent.includes('#0F52F2'), 'Must use primary royal blue (#0F52F2)')
+      assert.ok(loginContent.includes('#F2C92E'), 'Must use industrial yellow accent (#F2C92E)')
+      assert.ok(loginContent.includes('/industrial_motor_hero.jpg'), 'Must render industrial motor background')
+      assert.ok(!loginContent.includes('Continue with Google'), 'Must not include Google button')
+      assert.ok(!loginContent.includes('Continue with Apple'), 'Must not include Apple button')
+      assert.ok(!loginContent.includes('Continue with Facebook'), 'Must not include Facebook button')
     })
   })
 

@@ -100,11 +100,10 @@ export const BlueprintAuthShell: React.FC<BlueprintAuthShellProps> = ({
           <nav className="hidden md:flex items-center gap-5 lg:gap-8" aria-label="Primary">
             <Link
               to="/login"
-              className={`text-[13.5px] transition-colors ${
-                activePage === 'login'
+              className={`text-[13.5px] transition-colors ${activePage === 'login'
                   ? 'font-bold text-[#1A0F08]'
                   : 'font-semibold text-[#3C281A] hover:text-[#7A340C]'
-              }`}
+                }`}
             >
               Login
             </Link>
@@ -124,11 +123,10 @@ export const BlueprintAuthShell: React.FC<BlueprintAuthShellProps> = ({
             </button>
             <Link
               to="/register"
-              className={`text-[13.5px] transition-colors ${
-                activePage === 'register'
+              className={`text-[13.5px] transition-colors ${activePage === 'register'
                   ? 'font-bold text-[#1A0F08]'
                   : 'font-semibold text-[#3C281A] hover:text-[#7A340C]'
-              }`}
+                }`}
             >
               Register
             </Link>
@@ -221,99 +219,92 @@ export const BlueprintAuthShell: React.FC<BlueprintAuthShellProps> = ({
             </div>
           </section>
 
-          {/* 2. CENTER ZONE: Exploded Motor Hero + Floating Cards + Orthographic Views Strip */}
-          <section className="relative z-10 flex flex-col justify-end min-h-[290px] sm:min-h-[360px] lg:min-h-0 px-3 sm:px-5 lg:px-2 pb-4 lg:pb-5 pt-2 lg:pt-4">
-            {/* Subtle Decorative Drafting Compass Arc Behind Motor (from Asset Board ⑧) */}
-            <svg
-              viewBox="0 0 400 400"
-              className="pointer-events-none select-none absolute left-1/2 top-[43%] -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[370px] xl:w-[440px] h-auto opacity-38"
-              fill="none"
-              aria-hidden="true"
-            >
-              <circle cx="200" cy="200" r="158" stroke="#B68A5C" strokeWidth="1" />
-              <circle
-                cx="200"
-                cy="200"
-                r="142"
-                stroke="#B68A5C"
-                strokeWidth="0.7"
-                strokeDasharray="6 6"
-              />
-              <circle
-                cx="200"
-                cy="200"
-                r="172"
-                stroke="#B68A5C"
-                strokeWidth="3.5"
-                strokeDasharray="46 280"
-                strokeDashoffset="-15"
-              />
-            </svg>
+          {/* 2. CENTER ZONE: Floating Cards + Exploded Motor Hero + Orthographic Views Strip */}
+          <section className="relative z-10 flex flex-col justify-between min-h-[290px] sm:min-h-[360px] lg:min-h-0 px-3 sm:px-5 lg:px-3 pb-4 lg:pb-5 pt-3 lg:pt-4 gap-2">
+            {/* Top Floating Info Cards Row (kept in flow so they never overlap the motor) */}
+            <div className="hidden sm:flex items-start justify-between gap-3 shrink-0 relative z-20 px-0">
+              {/* Induction Motor Card (Top-Left of Center Stage) */}
+              <div className="flex rounded-[10px] border border-[#D7B996] bg-[#FCF3E3]/92 backdrop-blur-xs px-3 py-2 items-center gap-2.5 shadow-[0_4px_14px_rgba(110,60,20,0.06)]">
+                <svg viewBox="0 0 42 28" className="w-10 h-7 shrink-0" fill="none">
+                  <rect x="14" y="2" width="10" height="5" stroke="#6E4423" strokeWidth="1.05" />
+                  <rect x="4" y="7" width="6" height="14" rx="2" stroke="#6E4423" strokeWidth="1.05" />
+                  <rect x="10" y="7" width="19" height="14" stroke="#6E4423" strokeWidth="1.15" />
+                  <line x1="10" y1="11" x2="29" y2="11" stroke="#9B724C" strokeWidth="0.75" />
+                  <line x1="10" y1="14" x2="29" y2="14" stroke="#9B724C" strokeWidth="0.75" />
+                  <line x1="10" y1="17" x2="29" y2="17" stroke="#9B724C" strokeWidth="0.75" />
+                  <rect x="29" y="12" width="9" height="4" stroke="#6E4423" strokeWidth="1.05" />
+                  <line x1="8" y1="24" x2="31" y2="24" stroke="#6E4423" strokeWidth="1.05" />
+                </svg>
+                <div className="leading-[1.3]">
+                  <div className="text-[10.5px] font-bold text-[#1A0F08]">Induction Motor</div>
+                  <div className="text-[9.5px] text-[#5C4332]">3-Phase | 1500 RPM</div>
+                  <div className="text-[9px] font-mono text-[#7A340C]">11 kW | 415 V</div>
+                </div>
+              </div>
 
-            {/* Floating Induction Motor Card (Top-Left of Center Stage) */}
-            <div className="hidden sm:flex absolute left-1 lg:-left-3 top-3 lg:top-4 z-20 rounded-[10px] border border-[#D7B996] bg-[#FCF3E3]/92 backdrop-blur-xs px-3 py-2 items-center gap-2.5 shadow-[0_4px_14px_rgba(110,60,20,0.06)]">
-              <svg viewBox="0 0 42 28" className="w-10 h-7 shrink-0" fill="none">
-                <rect x="14" y="2" width="10" height="5" stroke="#6E4423" strokeWidth="1.05" />
-                <rect x="4" y="7" width="6" height="14" rx="2" stroke="#6E4423" strokeWidth="1.05" />
-                <rect x="10" y="7" width="19" height="14" stroke="#6E4423" strokeWidth="1.15" />
-                <line x1="10" y1="11" x2="29" y2="11" stroke="#9B724C" strokeWidth="0.75" />
-                <line x1="10" y1="14" x2="29" y2="14" stroke="#9B724C" strokeWidth="0.75" />
-                <line x1="10" y1="17" x2="29" y2="17" stroke="#9B724C" strokeWidth="0.75" />
-                <rect x="29" y="12" width="9" height="4" stroke="#6E4423" strokeWidth="1.05" />
-                <line x1="8" y1="24" x2="31" y2="24" stroke="#6E4423" strokeWidth="1.05" />
-              </svg>
-              <div className="leading-[1.3]">
-                <div className="text-[10.5px] font-bold text-[#1A0F08]">Induction Motor</div>
-                <div className="text-[9.5px] text-[#5C4332]">3-Phase | 1500 RPM</div>
-                <div className="text-[9px] font-mono text-[#7A340C]">11 kW | 415 V</div>
+              {/* Motor Health Card (Top-Right of Center Stage) */}
+              <div className="rounded-[10px] border border-[#D7B996] bg-[#FCF3E3]/92 backdrop-blur-xs px-3 py-2 w-[148px] xl:w-[154px] shadow-[0_4px_14px_rgba(110,60,20,0.06)]">
+                <div className="flex items-center justify-between gap-1.5 mb-1">
+                  <span className="text-[10px] font-bold text-[#1A0F08]">Motor Health</span>
+                  <span className="inline-flex items-center gap-0.5 rounded-full bg-[#16A34A] text-white text-[8.5px] font-semibold px-1.5 py-[2px] leading-none">
+                    Normal
+                    <Check className="w-2.5 h-2.5" strokeWidth={3} />
+                  </span>
+                </div>
+                <svg viewBox="0 0 120 26" className="w-full h-[26px]" fill="none">
+                  <defs>
+                    <linearGradient id="healthFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#D97706" stopOpacity="0.34" />
+                      <stop offset="100%" stopColor="#D97706" stopOpacity="0.02" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0 19 Q10 17 18 11 T36 14 T54 9 T72 15 T90 8 T108 13 L120 11 L120 26 L0 26 Z"
+                    fill="url(#healthFill)"
+                  />
+                  <path
+                    d="M0 19 Q10 17 18 11 T36 14 T54 9 T72 15 T90 8 T108 13 L120 11"
+                    stroke="#C26D1F"
+                    strokeWidth="1.3"
+                  />
+                </svg>
               </div>
             </div>
 
-            {/* Floating Motor Health Card (Top-Right of Center Stage) */}
-            <div className="hidden sm:block absolute right-1 lg:right-2 top-3 lg:top-4 z-20 rounded-[10px] border border-[#D7B996] bg-[#FCF3E3]/92 backdrop-blur-xs px-3 py-2 w-[150px] xl:w-[162px] shadow-[0_4px_14px_rgba(110,60,20,0.06)]">
-              <div className="flex items-center justify-between gap-1.5 mb-1">
-                <span className="text-[10px] font-bold text-[#1A0F08]">Motor Health</span>
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-[#16A34A] text-white text-[8.5px] font-semibold px-1.5 py-[2px] leading-none">
-                  Normal
-                  <Check className="w-2.5 h-2.5" strokeWidth={3} />
-                </span>
-              </div>
-              <svg viewBox="0 0 120 26" className="w-full h-[26px]" fill="none">
-                <defs>
-                  <linearGradient id="healthFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#D97706" stopOpacity="0.34" />
-                    <stop offset="100%" stopColor="#D97706" stopOpacity="0.02" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M0 19 Q10 17 18 11 T36 14 T54 9 T72 15 T90 8 T108 13 L120 11 L120 26 L0 26 Z"
-                  fill="url(#healthFill)"
-                />
-                <path
-                  d="M0 19 Q10 17 18 11 T36 14 T54 9 T72 15 T90 8 T108 13 L120 11"
-                  stroke="#C26D1F"
-                  strokeWidth="1.3"
-                />
-              </svg>
-            </div>
-
-            {/* Large Centered Exploded Motor PNG (from Asset Board ①) */}
-            <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center px-0 lg:px-1 mt-1 sm:mt-4 lg:mt-1 mb-2">
-              <div
-                className="w-full max-w-[760px] flex items-center justify-center"
-                style={{
-                  WebkitMaskImage:
-                    'radial-gradient(ellipse 98% 96% at 50% 50%, black 83%, transparent 100%)',
-                  maskImage:
-                    'radial-gradient(ellipse 98% 96% at 50% 50%, black 83%, transparent 100%)',
-                }}
+            {/* Large Centered Transparent Exploded Motor Diagram */}
+            <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center px-1">
+              {/* Subtle Decorative Drafting Compass Arc Centered Behind Motor */}
+              <svg
+                viewBox="0 0 400 400"
+                className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-full max-h-[460px] w-auto aspect-square opacity-40"
+                fill="none"
+                aria-hidden="true"
               >
-                <img
-                  src="/assets/auth/exploded_motor.png"
-                  alt="Exploded 3-phase industrial electric induction motor with labeled components"
-                  className="w-full h-auto max-h-[430px] xl:max-h-[470px] object-contain mix-blend-multiply select-none pointer-events-none"
+                <circle cx="200" cy="200" r="178" stroke="#B68A5C" strokeWidth="1" />
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="164"
+                  stroke="#B68A5C"
+                  strokeWidth="0.7"
+                  strokeDasharray="6 6"
                 />
-              </div>
+                <circle
+                  cx="200"
+                  cy="200"
+                  r="192"
+                  stroke="#B68A5C"
+                  strokeWidth="3.5"
+                  strokeDasharray="46 280"
+                  strokeDashoffset="-15"
+                />
+              </svg>
+
+              <img
+                src="/assets/Exploded%20Electric%20Motor%20Components%20Diagram.png"
+                alt="Exploded 3-phase industrial electric induction motor with labeled components"
+                className="relative z-10 w-full max-w-[780px] h-auto max-h-full object-contain select-none pointer-events-none drop-shadow-[0_10px_18px_rgba(92,42,10,0.12)] sm:translate-x-[2%] sm:-translate-y-[1.5%] xl:translate-x-[2.5%] xl:-translate-y-[2%] [@media(min-height:820px)]:xl:-translate-y-[6%]"
+              />
             </div>
 
             {/* Orthographic Technical Drawings Strip (4 transparent PNG views from Asset Board ③) */}
@@ -355,7 +346,7 @@ export const BlueprintAuthShell: React.FC<BlueprintAuthShellProps> = ({
           </section>
 
           {/* 3. RIGHT ZONE: Framed Operator Access Auth Card with L-Brackets */}
-          <aside className="relative z-20 flex items-center justify-center px-5 pb-7 pt-2 lg:py-5 lg:pr-8 lg:pl-4 min-h-0 lg:overflow-y-auto">
+          <aside className="relative z-20 flex items-center justify-center px-5 pb-7 pt-2 lg:py-5 lg:pr-8 lg:pl-5 min-h-0 lg:overflow-y-auto">
             <div className="relative w-full max-w-[330px] xl:max-w-[344px] my-auto">
               <EspressoCornerBrackets />
               <div className="rounded-[10px] border border-[#D4B694] bg-[#FFF8EB]/96 backdrop-blur-xs shadow-[0_14px_40px_rgba(92,42,10,0.08)] p-5 sm:p-6">

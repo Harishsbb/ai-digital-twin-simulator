@@ -248,8 +248,8 @@ describe('Authentication Frontend Suite', () => {
       assert.ok(loginContent.includes('BlueprintAuthShell'), 'Must use BlueprintAuthShell layout')
       assert.ok(shellContent.includes('#F8ECD9'), 'Shell must use warm parchment canvas (#F8ECD9)')
       assert.ok(
-        shellContent.includes('/assets/auth/exploded_motor.png'),
-        'Shell must render exploded motor asset board artwork'
+        shellContent.includes('/assets/Exploded%20Electric%20Motor%20Components%20Diagram.png'),
+        'Shell must render Exploded Electric Motor Components Diagram artwork'
       )
       assert.ok(
         shellContent.includes('/assets/auth/blueprint_view_1.png'),

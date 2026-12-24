@@ -239,10 +239,22 @@ describe('Authentication Frontend Suite', () => {
       assert.ok(loginContent.includes('Create Account'), 'Must have Create Account link')
     })
 
-    it('applies industrial motor palette with royal blue, yellow accent, and motor hero background', () => {
-      assert.ok(loginContent.includes('#0F52F2'), 'Must use primary royal blue (#0F52F2)')
-      assert.ok(loginContent.includes('#F2C92E'), 'Must use industrial yellow accent (#F2C92E)')
-      assert.ok(loginContent.includes('/industrial_motor_hero.jpg'), 'Must render industrial motor background')
+    it('applies warm parchment blueprint palette with burnt-brown accent and exploded motor shell', () => {
+      const shellContent = fs.readFileSync(
+        path.resolve('src/components/auth/BlueprintAuthShell.tsx'),
+        'utf-8'
+      )
+      assert.ok(loginContent.includes('#7A340C'), 'Must use primary burnt-brown (#7A340C)')
+      assert.ok(loginContent.includes('BlueprintAuthShell'), 'Must use BlueprintAuthShell layout')
+      assert.ok(shellContent.includes('#F8ECD9'), 'Shell must use warm parchment canvas (#F8ECD9)')
+      assert.ok(
+        shellContent.includes('/assets/auth/exploded_motor.png'),
+        'Shell must render exploded motor asset board artwork'
+      )
+      assert.ok(
+        shellContent.includes('/assets/auth/blueprint_view_1.png'),
+        'Shell must render orthographic technical drawing PNGs'
+      )
       assert.ok(!loginContent.includes('Continue with Google'), 'Must not include Google button')
       assert.ok(!loginContent.includes('Continue with Apple'), 'Must not include Apple button')
       assert.ok(!loginContent.includes('Continue with Facebook'), 'Must not include Facebook button')

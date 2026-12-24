@@ -273,37 +273,10 @@ export const BlueprintAuthShell: React.FC<BlueprintAuthShellProps> = ({
 
             {/* Large Centered Transparent Exploded Motor Diagram */}
             <div className="relative z-10 flex-1 min-h-0 flex items-center justify-center px-1">
-              {/* Subtle Decorative Drafting Compass Arc Centered Behind Motor */}
-              <svg
-                viewBox="0 0 400 400"
-                className="pointer-events-none select-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-full max-h-[460px] w-auto aspect-square opacity-40"
-                fill="none"
-                aria-hidden="true"
-              >
-                <circle cx="200" cy="200" r="178" stroke="#B68A5C" strokeWidth="1" />
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="164"
-                  stroke="#B68A5C"
-                  strokeWidth="0.7"
-                  strokeDasharray="6 6"
-                />
-                <circle
-                  cx="200"
-                  cy="200"
-                  r="192"
-                  stroke="#B68A5C"
-                  strokeWidth="3.5"
-                  strokeDasharray="46 280"
-                  strokeDashoffset="-15"
-                />
-              </svg>
-
               <img
                 src="/assets/Exploded%20Electric%20Motor%20Components%20Diagram.png"
                 alt="Exploded 3-phase industrial electric induction motor with labeled components"
-                className="relative z-10 w-full max-w-[780px] h-auto max-h-full object-contain select-none pointer-events-none drop-shadow-[0_10px_18px_rgba(92,42,10,0.12)] sm:translate-x-[2%] sm:-translate-y-[1.5%] xl:translate-x-[2.5%] xl:-translate-y-[2%] [@media(min-height:820px)]:xl:-translate-y-[6%]"
+                className="relative z-10 w-full max-w-[780px] h-auto max-h-full object-contain select-none pointer-events-none drop-shadow-[0_10px_18px_rgba(92,42,10,0.12)] sm:-translate-y-[1.5%] xl:-translate-y-[2%] [@media(min-height:820px)]:xl:-translate-y-[6%]"
               />
             </div>
 
